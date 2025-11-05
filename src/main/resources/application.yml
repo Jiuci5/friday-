@@ -1,0 +1,79 @@
+
+
+mybatis-plus:
+  mapper-locations: classpath*:edu.friday.mapper  # XML 文件路径
+  type-aliases-package: edu.friday.entity  # 实体类包路径
+  configuration:
+    map-underscore-to-camel-case: true  # 开启驼峰命名
+
+# 应用程序配置
+app:
+  # Token 相关配置
+  token:
+    header: Authorization
+    secret: my-secret-key-for-teaching-purposes-1234567890
+    expiration: 1200 #20分钟， 单位是秒
+    prefix: Bearer
+    issuer: your-app-name
+
+  # 文件上传相关配置
+  file:
+    upload-dir: /var/uploads
+    max-size: 10MB
+
+  # 其他自定义配置
+  feature:
+    enabled: true
+    timeout: 5000
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/friday?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+    username: root
+    password: root
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 1
+      min-idle: 3
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 30000
+      validation-query: select 'x'
+      test-while-idle: true
+      test-on-return: false
+      pool-prepared-statements: true
+      max-pool-prepared-statement-per-connection-size: 20
+      filters: stat,wall,slf4j
+      connection-properties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate.format_sql: true
+      hibernate.enable_lazy_load_no_trans: true
+
+  redis:
+    # Redis 服务器地址
+    host: localhost
+    # Redis 服务器端口
+    port: 6379
+    # Redis 数据库索引（默认是 0）
+    database: 0
+    # Redis 密码（如果没有密码，可以省略）
+    password:
+    # 连接超时时间（毫秒）
+    timeout: 2000
+    # 连接池配置
+    lettuce:
+      pool:
+        # 最大连接数
+        max-active: 8
+        # 最大空闲连接数
+        max-idle: 8
+        # 最小空闲连接数
+        min-idle: 0
+        # 最大等待时间（毫秒）
+        max-wait: -1
+server:
+  port: 8082
